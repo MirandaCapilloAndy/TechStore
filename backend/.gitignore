@@ -1,0 +1,8 @@
+target/
+.idea/
+*.iml
+.env
+config/application.yml
+
+# Volcado con el hash del admin
+db/supabase.sql

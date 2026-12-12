@@ -1,0 +1,6 @@
+target/
+config/
+db/
+.idea/
+*.iml
+.env

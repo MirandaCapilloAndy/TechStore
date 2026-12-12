@@ -1,0 +1,9 @@
+node_modules/
+dist/
+target/
+.idea/
+*.iml
+.env
+.env.*
+backend/config/application.yml
+backend/db/supabase.sql

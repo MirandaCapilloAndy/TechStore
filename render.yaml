@@ -1,0 +1,36 @@
+# Blueprint de Render: crea el backend (Docker) y el frontend (sitio estático).
+# Los valores marcados sync:false se piden al crear el servicio (no se guardan en Git).
+services:
+  - type: web
+    name: techstore-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/products
+    envVars:
+      - key: DB_URL          # jdbc:postgresql://<host-session-pooler>:5432/postgres
+        sync: false
+      - key: DB_USER         # postgres.<id-del-proyecto>
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS    # URL del frontend, p. ej. https://techstore-web.onrender.com
+        sync: false
+
+  - type: web
+    name: techstore-web
+    runtime: static
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL    # URL del backend, p. ej. https://techstore-api.onrender.com
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

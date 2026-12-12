@@ -1,0 +1,26 @@
+# ============================================================
+#  TechStore · configuración local (TUS datos)
+#  Spring Boot lee este archivo automáticamente al arrancar
+#  desde la carpeta backend/ y tiene prioridad sobre el interno.
+#  No se sube a git (está en .gitignore).
+# ============================================================
+
+spring:
+  datasource:
+    # Cambia localhost / 5432 / techstore si tu PostgreSQL es distinto
+    url: "jdbc:postgresql://localhost:5432/techstore"
+    username: postgres        # <-- tu usuario de PostgreSQL
+    password: TU_CLAVE_DE_POSTGRES        # <-- la contraseña que pusiste al instalar PostgreSQL
+
+techstore:
+  jwt:
+    # Clave para firmar las sesiones. Mínimo 32 caracteres. Cámbiala.
+    secret: "cambia-esta-clave-por-una-larga-y-secreta-123456"
+  admin:
+    # Cuenta de administrador que se crea en el primer arranque
+    email: admin@techstore.pe
+    password: Admin123!
+  cors:
+    # Dirección del frontend
+    # Vite usa el siguiente puerto libre si el 5173 está ocupado
+    allowed-origins: http://localhost:5173,http://localhost:5174,http://localhost:5175,http://localhost:5176
